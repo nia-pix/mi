@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import Sky from './components/Sky.jsx'
-import BubbleLayer from './components/BubbleLayer.jsx'
-import HeroScene from './components/HeroScene.jsx'
-import Pod3D from './components/Pod3D.jsx'
+const BubbleLayer = lazy(() => import('./components/BubbleLayer.jsx'))
+const HeroScene = lazy(() => import('./components/HeroScene.jsx'))
+const Pod3D = lazy(() => import('./components/Pod3D.jsx'))
 import Thumb, { Fish } from './components/Thumb.jsx'
 import { works } from './works.js'
 
@@ -11,11 +11,15 @@ export default function App() {
 
   return (
     <>
-      <BubbleLayer />
+      <Suspense fallback={null}>
+        <BubbleLayer />
+      </Suspense>
 
       <header className="hero">
         <Sky />
-        <HeroScene />
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
         <div className="hero__inner">
           <h1 className="logo">
             MIME <span>SATO</span>
@@ -29,7 +33,9 @@ export default function App() {
 
       <main className="field">
         <section className="spot" aria-label="ピックアップ">
-          <Pod3D works={works} index={index} setIndex={setIndex} />
+          <Suspense fallback={<div className="pod3d" />}>
+            <Pod3D works={works} index={index} setIndex={setIndex} />
+          </Suspense>
         </section>
 
         <section id="works" className="works" aria-label="作品">
@@ -48,7 +54,6 @@ export default function App() {
                   <i />
                 </span>
                 <span className="window__name">{w.title}</span>
-                <span className="window__year">{w.year}</span>
               </div>
               <div className="window__view">
                 <Thumb art={w.art} />
@@ -66,9 +71,6 @@ export default function App() {
           </div>
           <div className="tank__fish tank__fish--b">
             <svg viewBox="-50 -25 100 50"><Fish c1="#1e7bff" c2="#ffd31a" /></svg>
-          </div>
-          <div className="tank__fish tank__fish--c">
-            <svg viewBox="-50 -25 100 50"><Fish c1="#ffd31a" c2="#1e7bff" /></svg>
           </div>
           <div className="tank__caustics" />
           <nav className="tank__links">

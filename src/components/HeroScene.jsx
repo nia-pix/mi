@@ -70,21 +70,11 @@ function World() {
       <Hill pos={[-6, -19.4, 6]} r={20} color="#3fb012" />
       <Hill pos={[10, -21.5, 8]} r={22} color="#4cbc18" />
 
-      {/* 湖 */}
-      <mesh rotation-x={-Math.PI / 2} position={[3.2, 0.02, -2.2]} scale={[4.2, 1.5, 1]} receiveShadow>
-        <circleGeometry args={[1, 64]} />
-        <meshPhysicalMaterial color="#0c9ae0" emissive="#1aa8e8" emissiveIntensity={0.35} roughness={0.08} clearcoat={1} envMapIntensity={0.5} />
-      </mesh>
 
       {/* ガラスの塔 */}
-      <Tower pos={[-4.6, 0, -6]} r={0.7} h={6.2} />
-      <Tower pos={[-3.2, 0, -7.5]} r={0.5} h={7.6} />
-      <Tower pos={[-6.6, 0, -9]} r={0.45} h={4.4} pale />
-      <Tower pos={[4.4, 0, -7]} r={0.6} h={5.4} />
-      <Tower pos={[6.4, 0, -6.2]} r={0.75} h={4.6} />
-      <Tower pos={[2.2, 0, -10]} r={0.4} h={6} pale />
-      <BoxTower pos={[-1.4, 0, -11]} size={[1, 5, 1]} />
-      <BoxTower pos={[8.4, 0, -10]} size={[0.9, 3.6, 0.9]} />
+      <Tower pos={[-4.2, 0, -7]} r={0.7} h={6} />
+      <Tower pos={[-2.8, 0, -8.5]} r={0.5} h={7.4} />
+      <Tower pos={[4.6, 0, -7.5]} r={0.65} h={5} />
 
       {/* リング */}
       <mesh position={[5.3, 3.3, -8.2]} rotation-y={-0.35} castShadow>
@@ -94,16 +84,11 @@ function World() {
 
       {/* 風車 */}
       <Turbine pos={[-0.6, 0, -4.4]} h={3.2} speed={1.1} />
-      <Turbine pos={[0.8, 0, -5.4]} h={2.5} speed={0.8} />
 
       {/* 木 */}
       {[
         [-7.5, -1.5, 1],
-        [-6.6, -1, 0.8],
-        [-2.4, -2.2, 0.7],
         [7.6, -1.2, 1.1],
-        [8.5, -2, 0.8],
-        [0.2, -1.4, 0.6],
       ].map(([x, z, s], i) => (
         <Tree key={i} pos={[x, 0, z]} s={s} />
       ))}
@@ -111,8 +96,6 @@ function World() {
       {/* 雲 */}
       <Cloud pos={[-7, 6.6, -14]} s={1.3} speed={0.05} />
       <Cloud pos={[7.5, 7.6, -16]} s={1.6} speed={0.035} />
-      <Cloud pos={[0.5, 9.4, -20]} s={1.1} speed={0.04} />
-      <Cloud pos={[-12, 4.6, -18]} s={1.4} speed={0.03} />
     </group>
   )
 }
@@ -127,29 +110,13 @@ function Hill({ pos, r, color }) {
 }
 
 function Tower({ pos, r, h, pale }) {
-  const bands = Math.floor((h - r * 1.6) / 0.6)
   return (
     <group position={pos}>
       <mesh position-y={h / 2} castShadow>
         <capsuleGeometry args={[r, h - r * 2, 12, 48]} />
         <meshPhysicalMaterial {...(pale ? glassPale : glass)} />
       </mesh>
-      {Array.from({ length: bands }, (_, i) => (
-        <mesh key={i} position-y={0.5 + i * 0.6} rotation-x={Math.PI / 2}>
-          <torusGeometry args={[r * 1.005, 0.018, 8, 48]} />
-          <meshStandardMaterial color="#f4fdff" emissive="#ffffff" emissiveIntensity={0.25} />
-        </mesh>
-      ))}
     </group>
-  )
-}
-
-function BoxTower({ pos, size }) {
-  return (
-    <mesh position={[pos[0], size[1] / 2, pos[2]]} castShadow>
-      <boxGeometry args={size} />
-      <meshPhysicalMaterial {...glassPale} />
-    </mesh>
   )
 }
 

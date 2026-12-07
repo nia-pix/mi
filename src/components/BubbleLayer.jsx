@@ -5,7 +5,7 @@ import { createBubbleMaterial, popSound } from '../three/bubbleMaterial.js'
 
 // 画面全体を昇る3Dのシャボン玉。キャンバス自体はクリックを通し、
 // #root でポインターを拾って玉だけ当たり判定する。
-const COUNT = 14
+const COUNT = 8
 const DROPS = 64
 
 export default function BubbleLayer() {

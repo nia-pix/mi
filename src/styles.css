@@ -251,7 +251,7 @@ a {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 34px 28px;
+  gap: 56px 40px;
 }
 .window {
   position: relative;
@@ -265,8 +265,6 @@ a {
     inset 0 1px 0 #fff,
     0 14px 40px rgba(10, 90, 150, 0.18);
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s;
-  animation: floaty 7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.2s);
 }
 .window:hover,
 .window.is-active {
@@ -485,7 +483,7 @@ a {
     margin-top: -110px;
   }
   .works {
-    gap: 24px;
+    gap: 36px;
   }
   .tank__glass {
     height: 260px;
