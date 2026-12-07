@@ -21,10 +21,7 @@ export default function App() {
           <HeroScene />
         </Suspense>
         <div className="hero__inner">
-          <h1 className="logo">
-            MIME <span>SATO</span>
-          </h1>
-          <p className="hero__line">空と水と、つくったもの。</p>
+          <h1 className="hero__line">空と水と、つくったもの。</h1>
           <a className="aqua-btn" href="#works">
             Works
           </a>
@@ -84,7 +81,6 @@ export default function App() {
               ✕
             </a>
           </nav>
-          <p className="tank__copy">© 2026 MIME SATO</p>
         </div>
       </footer>
     </>
