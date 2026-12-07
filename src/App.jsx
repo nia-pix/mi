@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import Sky from './components/Sky.jsx'
-import Bubbles from './components/Bubbles.jsx'
-import Pod from './components/Pod.jsx'
+import BubbleLayer from './components/BubbleLayer.jsx'
+import HeroScene from './components/HeroScene.jsx'
+import Pod3D from './components/Pod3D.jsx'
 import Thumb, { Fish } from './components/Thumb.jsx'
 import { works } from './works.js'
 
@@ -10,10 +11,11 @@ export default function App() {
 
   return (
     <>
-      <Bubbles />
+      <BubbleLayer />
 
       <header className="hero">
         <Sky />
+        <HeroScene />
         <div className="hero__inner">
           <h1 className="logo">
             MIME <span>SATO</span>
@@ -27,7 +29,7 @@ export default function App() {
 
       <main className="field">
         <section className="spot" aria-label="ピックアップ">
-          <Pod works={works} index={index} setIndex={setIndex} />
+          <Pod3D works={works} index={index} setIndex={setIndex} />
         </section>
 
         <section id="works" className="works" aria-label="作品">
