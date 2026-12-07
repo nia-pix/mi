@@ -1,4 +1,4 @@
-// 作品サムネイル（仮の絵）。本番では画像や動画に差し替える。
+// 作品サムネイル（仮の絵）。本番では作品の画像や動画に差し替える。
 import { useId } from 'react'
 
 export default function Thumb({ art }) {
@@ -6,133 +6,119 @@ export default function Thumb({ art }) {
   const id = (n) => `${uid}-${n}`
   const url = (n) => `url(#${id(n)})`
 
-  const sky = (
-    <>
+  const defs = (
+    <defs>
       <linearGradient id={id('sky')} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#2a9df4" />
-        <stop offset=".7" stopColor="#9fe0ff" />
-        <stop offset="1" stopColor="#e6f9ff" />
+        <stop offset="0" stopColor="#1f8ff0" />
+        <stop offset=".65" stopColor="#8fd8ff" />
+        <stop offset="1" stopColor="#eaf9ff" />
+      </linearGradient>
+      <linearGradient id={id('mist')} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#e9faff" />
+        <stop offset="1" stopColor="#9fe3f7" />
+      </linearGradient>
+      <linearGradient id={id('meadow')} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#d9f7a8" />
+        <stop offset="1" stopColor="#7ccf3e" />
       </linearGradient>
       <linearGradient id={id('grass')} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#9be84a" />
+        <stop offset="0" stopColor="#9cec55" />
         <stop offset="1" stopColor="#3aa612" />
       </linearGradient>
-      <radialGradient id={id('orb')} cx=".35" cy=".3" r=".75">
-        <stop offset="0" stopColor="#fff" />
-        <stop offset=".25" stopColor="#c8f6ff" />
-        <stop offset=".7" stopColor="#24b4e8" />
-        <stop offset="1" stopColor="#0a7fc0" />
+      <radialGradient id={id('aqua')} cx=".36" cy=".3" r=".8">
+        <stop offset="0" stopColor="#ffffff" />
+        <stop offset=".22" stopColor="#c9f5ff" />
+        <stop offset=".65" stopColor="#22b2ea" />
+        <stop offset="1" stopColor="#0670b5" />
       </radialGradient>
-      <linearGradient id={id('water')} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#7fe4ff" />
-        <stop offset="1" stopColor="#0c8fd0" />
+      <radialGradient id={id('leaf')} cx=".35" cy=".3" r=".9">
+        <stop offset="0" stopColor="#d8ffa6" />
+        <stop offset=".5" stopColor="#5fcf22" />
+        <stop offset="1" stopColor="#2c8f0c" />
+      </radialGradient>
+      <linearGradient id={id('ring')} x1="0" x2="1">
+        <stop offset="0" stopColor="#1fb8c7" />
+        <stop offset=".5" stopColor="#d8fffb" />
+        <stop offset="1" stopColor="#0d97b0" />
       </linearGradient>
-    </>
+      <filter id={id('blur')}>
+        <feGaussianBlur stdDeviation="8" />
+      </filter>
+      <filter id={id('blur2')}>
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+    </defs>
+  )
+
+  const shine = (cx, cy, rx, ry, rot = -30) => (
+    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" opacity=".85" transform={`rotate(${rot} ${cx} ${cy})`} filter={url('blur2')} />
   )
 
   const scenes = {
     orb: (
       <>
         <rect width="400" height="260" fill={url('sky')} />
-        <ellipse cx="200" cy="270" rx="300" ry="70" fill={url('grass')} />
-        <ellipse cx="200" cy="214" rx="70" ry="12" fill="#2f8a10" opacity=".35" />
-        <circle cx="200" cy="140" r="72" fill={url('orb')} />
-        <path d="M150 112 Q170 82 214 78" stroke="#fff" strokeWidth="10" strokeLinecap="round" fill="none" opacity=".85" />
-        <ellipse cx="200" cy="170" rx="50" ry="16" fill="#9ef3ff" opacity=".5" />
-        <circle cx="232" cy="186" r="6" fill="#fff" opacity=".7" />
+        <ellipse cx="200" cy="300" rx="320" ry="90" fill={url('grass')} />
+        <ellipse cx="200" cy="226" rx="64" ry="10" fill="#1d6a0c" opacity=".35" filter={url('blur2')} />
+        <circle cx="200" cy="146" r="70" fill={url('aqua')} />
+        {shine(176, 112, 30, 14)}
+        <ellipse cx="206" cy="180" rx="44" ry="14" fill="#b8f6ff" opacity=".45" filter={url('blur2')} />
       </>
     ),
-    reef: (
+    drop: (
       <>
-        <rect width="400" height="260" fill={url('water')} />
-        <path d="M0 40 Q100 20 200 40 T400 40" stroke="#fff" strokeOpacity=".4" strokeWidth="6" fill="none" />
-        <path d="M0 260 V220 Q60 200 100 218 Q160 190 220 214 Q300 196 400 214 V260 Z" fill="#f1e6c4" />
-        <g fill="#45d16a">
-          <path d="M60 220 Q50 180 66 150 Q72 186 74 220Z" />
-          <path d="M320 218 Q306 170 330 140 Q336 180 336 218Z" />
-          <path d="M340 220 Q350 186 344 162 Q360 190 352 220Z" />
-        </g>
-        <Fish x={130} y={110} c1="#ff9f1a" c2="#fff" />
-        <Fish x={250} y={150} c1="#1e7bff" c2="#ffd31a" flip s={0.8} />
-        <Fish x={190} y={70} c1="#ffd31a" c2="#1e7bff" s={0.6} />
-        <g fill="none" stroke="#fff" strokeOpacity=".8" strokeWidth="2">
-          <circle cx="90" cy="90" r="6" />
-          <circle cx="100" cy="64" r="4" />
-          <circle cx="300" cy="80" r="7" />
-        </g>
+        <rect width="400" height="260" fill={url('mist')} />
+        <ellipse cx="200" cy="232" rx="58" ry="9" fill="#2a86b0" opacity=".25" filter={url('blur2')} />
+        <path d="M200 44 C 232 98, 262 132, 262 168 A 62 62 0 0 1 138 168 C 138 132, 168 98, 200 44 Z" fill={url('aqua')} />
+        {shine(176, 150, 12, 26, 15)}
+        <circle cx="226" cy="196" r="6" fill="#fff" opacity=".6" />
       </>
     ),
     leaf: (
       <>
-        <rect width="400" height="260" fill="#e9fbff" />
-        <rect x="24" y="24" width="352" height="212" rx="16" fill={url('sky')} />
-        <path d="M110 200 Q100 90 240 60 Q300 160 160 210 Q130 218 110 200Z" fill="#5fd12a" />
-        <path d="M118 196 Q180 140 236 66" stroke="#2f9a0e" strokeWidth="4" fill="none" />
-        <path d="M130 170 Q150 100 220 76" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".5" fill="none" />
-        <rect x="270" y="170" width="86" height="44" rx="22" fill="#fff" opacity=".85" />
-        <circle cx="292" cy="192" r="12" fill={url('orb')} />
+        <rect width="400" height="260" fill={url('meadow')} />
+        <ellipse cx="206" cy="226" rx="80" ry="10" fill="#2f7a12" opacity=".3" filter={url('blur2')} />
+        <path d="M120 200 C 110 110, 200 52, 290 60 C 300 150, 220 214, 120 200 Z" fill={url('leaf')} />
+        <path d="M126 196 C 180 150, 230 110, 284 66" stroke="#2c8a10" strokeWidth="3" fill="none" opacity=".6" />
+        {shine(176, 112, 40, 10, -38)}
       </>
     ),
-    city: (
+    ring: (
       <>
         <rect width="400" height="260" fill={url('sky')} />
-        <ellipse cx="270" cy="112" rx="40" ry="46" fill="none" stroke="#2bc4c9" strokeWidth="7" />
-        <g fill="#56c3e6">
-          <path d="M80 220 V100 Q80 70 104 60 Q128 70 128 100 V220Z" />
-          <rect x="146" y="80" width="34" height="140" rx="16" />
-          <rect x="300" y="110" width="40" height="110" rx="8" />
-        </g>
-        <g fill="#fff" opacity=".55">
-          <rect x="88" y="80" width="5" height="130" rx="2.5" />
-          <rect x="152" y="96" width="5" height="114" rx="2.5" />
-        </g>
-        <path d="M0 210 Q200 180 400 206 V260 H0Z" fill={url('grass')} />
+        <circle cx="300" cy="40" r="60" fill="#fff" opacity=".5" filter={url('blur')} />
+        <ellipse cx="200" cy="132" rx="84" ry="92" fill="none" stroke={url('ring')} strokeWidth="22" />
+        <ellipse cx="200" cy="132" rx="84" ry="92" fill="none" stroke="#fff" strokeWidth="4" opacity=".7" strokeDasharray="90 500" strokeDashoffset="-330" strokeLinecap="round" />
       </>
     ),
     wave: (
       <>
-        <rect width="400" height="260" fill="#dff7ff" />
-        <path d="M0 120 Q50 90 100 120 T200 120 T300 120 T400 120 V260 H0Z" fill="#79dbff" />
-        <path d="M0 150 Q50 120 100 150 T200 150 T300 150 T400 150 V260 H0Z" fill="#2fb7ef" />
-        <path d="M0 190 Q50 165 100 190 T200 190 T300 190 T400 190 V260 H0Z" fill="#0e8fd6" />
-        <path d="M10 118 Q50 94 92 116" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" />
-        <circle cx="300" cy="64" r="30" fill="#fff8c4" />
-        <circle cx="300" cy="64" r="48" fill="#fff8c4" opacity=".35" />
+        <rect width="400" height="260" fill="#eefbff" />
+        <path d="M0 130 C 80 100, 160 160, 240 130 S 360 100, 400 120 V260 H0 Z" fill="#7fdcff" opacity=".7" />
+        <path d="M0 160 C 90 130, 170 190, 260 160 S 370 140, 400 156 V260 H0 Z" fill="#2fb5ef" opacity=".8" />
+        <path d="M0 198 C 100 172, 190 222, 280 196 S 380 182, 400 192 V260 H0 Z" fill="#0b88cf" />
+        <path d="M10 128 C 70 106, 140 150, 200 136" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".8" filter={url('blur2')} />
       </>
     ),
     globe: (
       <>
         <rect width="400" height="260" fill={url('sky')} />
-        <circle cx="200" cy="130" r="88" fill={url('orb')} />
-        <g fill="#62d23a" opacity=".9">
-          <path d="M150 90 Q170 70 200 84 Q214 104 190 118 Q170 130 160 116 Q140 106 150 90Z" />
-          <path d="M214 140 Q244 128 262 150 Q258 182 230 190 Q210 176 214 140Z" />
+        <circle cx="200" cy="130" r="86" fill={url('aqua')} />
+        <g fill="#5fcf2a" opacity=".85" filter={url('blur2')}>
+          <path d="M150 96 Q170 74 202 88 Q214 108 190 120 Q168 130 158 118 Q140 108 150 96Z" />
+          <path d="M214 142 Q244 130 262 152 Q258 182 230 190 Q210 176 214 142Z" />
         </g>
-        <path d="M140 92 Q162 58 210 52" stroke="#fff" strokeWidth="10" strokeLinecap="round" fill="none" opacity=".8" />
-        <ellipse cx="90" cy="210" rx="70" ry="22" fill="#fff" opacity=".9" />
-        <ellipse cx="320" cy="56" rx="50" ry="16" fill="#fff" opacity=".85" />
+        {shine(170, 90, 34, 12)}
+        <ellipse cx="100" cy="214" rx="90" ry="22" fill="#fff" opacity=".9" filter={url('blur')} />
+        <ellipse cx="320" cy="60" rx="60" ry="14" fill="#fff" opacity=".8" filter={url('blur')} />
       </>
     ),
   }
 
   return (
     <svg className="thumb" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>{sky}</defs>
+      {defs}
       {scenes[art]}
     </svg>
-  )
-}
-
-export function Fish({ x = 0, y = 0, c1, c2, flip, s = 1 }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      <path d="M-30 0 L-46 -14 L-42 0 L-46 14Z" fill={c1} />
-      <ellipse cx="0" cy="0" rx="32" ry="20" fill={c1} />
-      <path d="M-6 -19 Q-2 0 -6 19" stroke={c2} strokeWidth="7" fill="none" />
-      <path d="M10 -18 Q16 0 10 18" stroke={c2} strokeWidth="4" fill="none" opacity=".8" />
-      <circle cx="18" cy="-4" r="4" fill="#fff" />
-      <circle cx="19" cy="-4" r="2" fill="#0b2a44" />
-      <path d="M-14 -12 Q4 -20 20 -10" stroke="#fff" strokeOpacity=".6" strokeWidth="3" fill="none" strokeLinecap="round" />
-    </g>
   )
 }

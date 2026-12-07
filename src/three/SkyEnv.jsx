@@ -11,7 +11,7 @@ export default function SkyEnv({ resolution = 256, studio = false }) {
     const g = c.getContext('2d')
     const grad = g.createLinearGradient(0, 0, 0, 256)
     const stops = studio
-      ? [[0, '#bfe6ff'], [0.35, '#f4fbff'], [0.5, '#ffffff'], [0.6, '#eef4f7'], [1, '#c9d6de']]
+      ? [[0, '#8fd0ff'], [0.4, '#eef8ff'], [0.5, '#ffffff'], [0.6, '#e3e9ed'], [1, '#9aabb6']]
       : [[0, '#1580e6'], [0.3, '#5cbcff'], [0.47, '#dff6ff'], [0.5, '#ffffff'], [0.53, '#9be35a'], [1, '#2f8f10']]
     for (const [o, c] of stops) grad.addColorStop(o, c)
     g.fillStyle = grad
@@ -31,6 +31,8 @@ export default function SkyEnv({ resolution = 256, studio = false }) {
       <Lightformer form="circle" intensity={8} color="#fffbea" position={[8, 10, 6]} scale={4} />
       <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[-8, 4, 6]} scale={[8, 4, 1]} />
       <Lightformer form="rect" intensity={1.5} color="#e8f8ff" position={[0, 6, -10]} scale={[14, 3, 1]} />
+      {studio && <Lightformer form="rect" intensity={4} color="#ffffff" position={[0, 9, 2]} rotation-x={Math.PI / 2} scale={[10, 1.2, 1]} />}
+      {studio && <Lightformer form="rect" intensity={2} color="#ffffff" position={[9, 1, 3]} rotation-y={-Math.PI / 2} scale={[1, 8, 1]} />}
     </Environment>
   )
 }

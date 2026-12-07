@@ -1,15 +1,16 @@
+/*
+  VOICE   静か。文字はほぼゼロ、ビジュアルだけで語る
+  IDEA    2000年代の光沢テクノロジー × 昼の自然（フルティガーエアロ）
+  PICTURE 青空と芝生の丘に浮かぶ、白いケース
+  COLOUR  空の青 / 芝生の緑 / アクア。紫なし、昼だけ
+  LAYOUT  ケース → 横に流れるガラスのウィンドウ → 水面のボタン
+*/
 :root {
-  --sky-1: #1588ea;
-  --sky-2: #5cc0ff;
-  --sky-3: #d9f4ff;
   --aqua: #19b6ee;
   --aqua-deep: #0a86c8;
-  --grass: #4cc11a;
   --ink: #0d4a6e;
-  --glass: rgba(255, 255, 255, 0.38);
-  --glass-edge: rgba(255, 255, 255, 0.85);
-  font-family: 'Segoe UI', 'Frutiger', 'Myriad Pro', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
-    'Noto Sans JP', system-ui, sans-serif;
+  font-family: 'Segoe UI', 'Frutiger', 'Myriad Pro', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    system-ui, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -17,226 +18,30 @@
 
 * {
   box-sizing: border-box;
+  min-width: 0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  background: #eaf8ff;
+  overflow-x: clip;
+}
+
+/* 薄いノイズでCGのつるつる感をやわらげる */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #eafaff;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-}
-
-/* ───────── aqua button ───────── */
-.aqua-btn {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  padding: 0.85em 2.4em;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 70, 120, 0.5);
-  background: linear-gradient(180deg, #7fdcff 0%, #22b0f0 48%, #0790db 52%, #2fc4ff 100%);
-  border: 1px solid rgba(0, 90, 150, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -6px 12px rgba(120, 240, 255, 0.6),
-    0 6px 18px rgba(10, 120, 200, 0.35);
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.aqua-btn::before {
-  content: '';
-  position: absolute;
-  inset: 2px 8% 50% 8%;
-  border-radius: 999px 999px 40% 40%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15));
-}
-.aqua-btn:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -6px 14px rgba(140, 250, 255, 0.8),
-    0 10px 26px rgba(10, 120, 200, 0.45);
-}
-.aqua-btn:active {
-  transform: translateY(1px) scale(0.98);
-}
-.aqua-btn--round {
-  width: 58px;
-  height: 58px;
-  padding: 0;
-  font-size: 22px;
-  letter-spacing: 0;
-}
-
-/* ───────── hero ───────── */
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-}
-.hero__inner {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  margin-top: -34vh;
-  padding: 0 20px;
-  pointer-events: none;
-}
-.logo {
-  margin: 0;
-  font-size: clamp(56px, 13vw, 168px);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  line-height: 0.95;
-  color: #fff;
-  filter: drop-shadow(0 2px 1px rgba(0, 90, 170, 0.55)) drop-shadow(0 6px 18px rgba(0, 100, 190, 0.45));
-}
-.logo span {
-  display: inline-block;
-  font-weight: 600;
-  background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bff0ff 55%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.hero__line {
-  margin: 0 0 36px;
-  font-size: clamp(20px, 3.2vw, 34px);
-  font-weight: 400;
-  letter-spacing: 0.3em;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 80, 160, 0.7), 0 2px 12px rgba(0, 90, 170, 0.5);
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 22vh;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(76, 207, 52, 0), #4ccf34);
-}
-
-/* sky scene */
-.sky {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 42%, var(--sky-3) 72%, #f4fdff 100%);
-}
-.sky__sun {
-  position: absolute;
-  top: -12vmin;
-  right: -6vmin;
-  width: 60vmin;
-  height: 60vmin;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 9%, rgba(255, 255, 240, 0.85) 14%, rgba(255, 255, 255, 0.25) 34%, transparent 62%);
-  animation: sunPulse 6s ease-in-out infinite;
-}
-.sky__sun::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, transparent 49.6%, rgba(255, 255, 255, 0.7) 50%, transparent 50.4%),
-    linear-gradient(0deg, transparent 49.6%, rgba(255, 255, 255, 0.5) 50%, transparent 50.4%);
-  mask: radial-gradient(circle, #000 0 20%, transparent 55%);
-  transform: rotate(18deg);
-}
-.sky__flare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.sky__flare i {
-  position: absolute;
-  /* 太陽(右上) → 左下に向かって並ぶ光輪 */
-  right: calc(var(--d) * 70%);
-  top: calc(var(--d) * 70%);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 255, 250, 0.05) 40%, rgba(170, 255, 230, 0.35) 68%, rgba(255, 255, 255, 0) 72%);
-  mix-blend-mode: screen;
-}
-.sky__flare i:nth-child(2) {
-  background: radial-gradient(circle, rgba(255, 250, 200, 0.6), transparent 70%);
-}
-
-/* ───────── field (grass → content) ───────── */
-.field {
-  position: relative;
-  padding: 40px 20px 120px;
-  margin-top: -1px;
-  background: linear-gradient(180deg, #4ccf34 0%, #62d63a 10%, #9be35a 22%, #bff07e 30%, #e3fbff 52%, #c4efff 100%);
-}
-
-.spot {
-  display: grid;
-  place-items: center;
-  margin: -170px auto 40px;
-  position: relative;
-  z-index: 4;
-}
-
-/* ───────── 3D ───────── */
-.hero__3d {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-.hero__3d canvas {
-  touch-action: pan-y;
-}
-.sky__flare {
-  z-index: 2;
-}
-.pod3d {
-  position: relative;
-  width: min(460px, 100vw);
-  height: min(680px, 150vw);
-}
-.pod3d__wheel {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 50%;
-  touch-action: none;
-  cursor: grab;
-}
-.pod3d__wheel:active {
-  cursor: grabbing;
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -246,55 +51,198 @@ a {
   white-space: nowrap;
 }
 
-/* ───────── works: glass windows ───────── */
+/* ───────── aqua button ───────── */
+.aqua-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(180deg, #8ae0ff 0%, #22b0f0 48%, #0790db 52%, #35c7ff 100%);
+  border: 1px solid rgba(0, 90, 150, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -6px 12px rgba(120, 240, 255, 0.6),
+    0 6px 18px rgba(10, 120, 200, 0.3);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.aqua-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px 12% 52% 12%;
+  border-radius: 999px 999px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+}
+.aqua-btn svg {
+  position: relative;
+  filter: drop-shadow(0 1px 1px rgba(0, 70, 120, 0.5));
+}
+.aqua-btn:hover {
+  transform: translateY(-2px);
+}
+.aqua-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+.aqua-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.aqua-btn--round {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+
+/* ───────── hero ───────── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14vh;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(43, 150, 12, 0), #2b960c);
+}
+.hero__next {
+  position: absolute;
+  left: 50%;
+  bottom: 4vh;
+  z-index: 3;
+  translate: -50% 0;
+  animation: nudge 2.6s ease-in-out infinite;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #0f7fe4 0%, #3ea6f6 32%, #9ad8ff 58%, #e4f7ff 70%, #f6fdff 76%);
+}
+.sky__sun {
+  position: absolute;
+  top: -14vmin;
+  right: -8vmin;
+  width: 64vmin;
+  height: 64vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 8%, rgba(255, 255, 245, 0.85) 13%, rgba(255, 255, 255, 0.22) 34%, transparent 62%);
+}
+.sky__sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(255, 255, 255, 0.6) 50%, transparent 50.3%),
+    linear-gradient(0deg, transparent 49.7%, rgba(255, 255, 255, 0.45) 50%, transparent 50.3%);
+  mask: radial-gradient(circle, #000 0 18%, transparent 55%);
+  transform: rotate(18deg);
+}
+/* やわらかい雲：ぼかした光の塊を重ねる */
+.sky__cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  background:
+    radial-gradient(40% 55% at 30% 60%, #fff 0 60%, transparent 62%),
+    radial-gradient(35% 60% at 55% 45%, #fff 0 60%, transparent 62%),
+    radial-gradient(30% 50% at 75% 62%, #f3fbff 0 60%, transparent 62%);
+  opacity: 0.9;
+  animation: drift 80s ease-in-out infinite alternate;
+}
+.sky__cloud--a {
+  left: -8vw;
+  top: 44vh;
+  width: 46vw;
+  height: 16vh;
+}
+.sky__cloud--b {
+  right: -6vw;
+  top: 40vh;
+  width: 40vw;
+  height: 14vh;
+  animation-duration: 95s;
+}
+.sky__cloud--c {
+  left: 30vw;
+  top: 10vh;
+  width: 26vw;
+  height: 8vh;
+  opacity: 0.5;
+  animation-duration: 120s;
+}
+.sky__land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ───────── works: 横に流れるガラスのウィンドウ ───────── */
 .works {
-  max-width: 1120px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 56px 40px;
+  position: relative;
+  padding: 72px 0 64px;
+  background: linear-gradient(180deg, #2b960c 0%, #6fd23a 8%, #c9f39a 22%, #eaf8ff 46%, #d5f2ff 100%);
+}
+.works__track {
+  --card: min(560px, 80vw);
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 24px calc((100vw - var(--card)) / 2) 36px;
+  scrollbar-width: none;
+  outline: none;
+}
+.works__track::-webkit-scrollbar {
+  display: none;
 }
 .window {
-  position: relative;
-  border-radius: 18px;
-  padding: 0 0 14px;
-  background: var(--glass);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid var(--glass-edge);
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 14px 40px rgba(10, 90, 150, 0.18);
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s;
-}
-.window:hover,
-.window.is-active {
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 0 2px rgba(25, 182, 238, 0.45),
-    0 20px 50px rgba(10, 110, 180, 0.28);
+    0 18px 50px rgba(10, 90, 150, 0.2);
 }
 .window__bar {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 36px;
+  height: 30px;
   padding: 0 12px;
-  border-radius: 17px 17px 0 0;
-  background: linear-gradient(180deg, rgba(190, 240, 255, 0.95) 0%, rgba(120, 210, 245, 0.85) 50%, rgba(80, 190, 235, 0.8) 52%, rgba(150, 225, 250, 0.9) 100%);
-  border-bottom: 1px solid rgba(0, 110, 170, 0.25);
-  font-size: 13px;
-  color: #064a72;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 19px 19px 0 0;
+  background: linear-gradient(180deg, rgba(200, 244, 255, 0.95) 0%, rgba(130, 214, 246, 0.85) 50%, rgba(90, 196, 238, 0.8) 52%, rgba(160, 228, 252, 0.9) 100%);
+  border-bottom: 1px solid rgba(0, 110, 170, 0.2);
 }
 .orbs {
   display: flex;
   gap: 6px;
 }
 .orbs i {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0 18%, #7fdcff 40%, #0a8fd6 100%);
   box-shadow: 0 1px 2px rgba(0, 60, 100, 0.35);
@@ -305,165 +253,79 @@ a {
 .orbs i:nth-child(3) {
   background: radial-gradient(circle at 35% 30%, #fff 0 18%, #e8f6fc 45%, #9fbccc 100%);
 }
-.window__name {
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.window__year {
-  margin-left: auto;
-  font-size: 11px;
-  opacity: 0.6;
-}
 .window__view {
   position: relative;
-  margin: 12px 12px 0;
-  border-radius: 10px;
+  margin: 10px 10px 0;
+  border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 400 / 260;
-  box-shadow: inset 0 0 0 1px rgba(0, 70, 110, 0.15), 0 1px 0 #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 70, 110, 0.12);
 }
 .window__view::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 35%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 34%);
   pointer-events: none;
 }
 .thumb {
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.window:hover .thumb {
-  transform: scale(1.05);
+.window__cap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px 14px;
+  font-size: 14px;
 }
-.window__line {
-  margin: 12px 16px 0;
+.window__cap strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.window__cap span {
+  opacity: 0.6;
   font-size: 13px;
-  opacity: 0.75;
+}
+.works__nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
 }
 
-/* ───────── footer aquarium ───────── */
-.tank {
-  padding: 0 20px 40px;
-  background: #c4efff;
-}
-.tank__glass {
+/* ───────── footer: 水面 ───────── */
+.pool {
   position: relative;
-  max-width: 1120px;
-  height: 300px;
-  margin: 0 auto;
-  border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(180deg, #8fe6ff 0%, #2bb5ee 45%, #0b7fc7 100%);
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 2px 0 #fff,
-    inset 0 -30px 60px rgba(0, 60, 120, 0.3),
-    0 20px 50px rgba(10, 90, 150, 0.25);
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 16px;
+  padding: 56px 20px 64px;
+  background: linear-gradient(180deg, #d5f2ff 0%, #8fe3fb 30%, #2fb6ec 100%);
 }
-.tank__glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 30%);
-  pointer-events: none;
-  z-index: 2;
-}
-.tank__glass::after {
-  /* 砂 */
-  content: '';
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  bottom: -40px;
-  height: 80px;
-  border-radius: 50%;
-  background: #f3e7c3;
-}
-.tank__caustics {
+.pool__caustics {
   position: absolute;
   inset: -50%;
   background:
-    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 40px),
-    repeating-radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.1) 0 4px, transparent 4px 34px);
-  animation: caustics 18s linear infinite;
+    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.14) 0 5px, transparent 5px 38px),
+    repeating-radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.1) 0 4px, transparent 4px 32px);
+  animation: caustics 20s linear infinite;
   pointer-events: none;
 }
-.tank__fish {
-  position: absolute;
-  width: 84px;
-  animation: swim 22s linear infinite;
-  z-index: 1;
-}
-.tank__fish svg {
-  width: 100%;
-  display: block;
-  animation: bob 2.4s ease-in-out infinite;
-}
-.tank__fish--a {
-  top: 18%;
-}
-.tank__fish--b {
-  top: 58%;
-  width: 64px;
-  animation-duration: 28s;
-  animation-delay: -9s;
-  animation-direction: reverse;
-}
-.tank__fish--b svg {
-  transform: scaleX(-1);
-  animation: none;
-}
-.tank__fish--c {
-  top: 40%;
-  width: 46px;
-  animation-duration: 17s;
-  animation-delay: -4s;
-}
-.tank__links {
+.pool__links {
   position: relative;
-  z-index: 3;
   display: flex;
+  justify-content: center;
   gap: 18px;
-}
-.tank__copy {
-  position: relative;
-  z-index: 3;
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  color: rgba(255, 255, 255, 0.85);
 }
 
 /* ───────── keyframes ───────── */
-@keyframes sunPulse {
-  50% {
-    transform: scale(1.06);
-    opacity: 0.9;
-  }
-}
-@keyframes floaty {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@keyframes swim {
-  from {
-    left: -120px;
-  }
+@keyframes drift {
   to {
-    left: calc(100% + 120px);
+    transform: translateX(5vw);
   }
 }
-@keyframes bob {
+@keyframes nudge {
   50% {
-    transform: translateY(-6px) rotate(-3deg);
+    transform: translateY(6px);
   }
 }
 @keyframes caustics {
@@ -472,22 +334,12 @@ a {
   }
 }
 
-/* ───────── responsive ───────── */
-@media (max-width: 640px) {
-  .hero__inner {
-    margin-top: -40vh;
+@media (max-width: 600px) {
+  .sky__cloud--a {
+    width: 70vw;
   }
-  .hero__line {
-    letter-spacing: 0.2em;
-  }
-  .spot {
-    margin-top: -110px;
-  }
-  .works {
-    gap: 36px;
-  }
-  .tank__glass {
-    height: 260px;
+  .sky__cloud--b {
+    width: 60vw;
   }
 }
 
@@ -497,12 +349,9 @@ a {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
   .bubble-layer {
     display: none;
   }
-}
-
-.hero__inner .aqua-btn {
-  pointer-events: auto;
 }
