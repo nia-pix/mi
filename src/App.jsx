@@ -1,14 +1,18 @@
-import { useEffect, useState } from 'react'
-import Thumb from './components/Thumb.jsx'
+import { useEffect, useRef, useState } from 'react'
 import { works } from './works.js'
+
+const MAIL = 'sato.mimec@gmail.com'
+const IG = 'Chopsticks7v'
 
 export default function App() {
   const [open, setOpen] = useState(null)
   const work = open === null ? null : works[open]
   const go = (d) => setOpen((i) => (i + d + works.length) % works.length)
+  const viewRef = useRef(null)
 
   useEffect(() => {
     if (open === null) return
+    viewRef.current?.scrollTo(0, 0)
     const onKey = (e) => {
       if (e.key === 'Escape') setOpen(null)
       if (e.key === 'ArrowRight') go(1)
@@ -37,38 +41,56 @@ export default function App() {
         {works.map((w, i) => (
           <button key={w.id} className="work" onClick={() => setOpen(i)}>
             <span className="work__img">
-              <Thumb art={w.art} />
+              <img src={w.cover} alt="" loading={i < 3 ? 'eager' : 'lazy'} />
             </span>
             <span className="work__cap">
               <strong>{w.title}</strong>
-              <span>{w.line}</span>
+              <span>{w.tag}</span>
             </span>
           </button>
         ))}
       </main>
 
       <footer id="contact" className="foot">
-        <a href="mailto:hello@example.com">Mail</a>
-        <a href="#">Instagram</a>
-        <a href="#">X</a>
+        <a href={`mailto:${MAIL}`}>{MAIL}</a>
+        <a href={`https://www.instagram.com/${IG}/`} target="_blank" rel="noreferrer">
+          Instagram @{IG}
+        </a>
       </footer>
 
       {work && (
-        <div className="view" role="dialog" aria-modal="true" aria-label={work.title} onClick={() => setOpen(null)}>
-          <figure onClick={(e) => e.stopPropagation()}>
-            <Thumb art={work.art} />
-            <figcaption>
-              <strong>{work.title}</strong>
-              <span>{work.line}</span>
-            </figcaption>
-          </figure>
+        <div className="view" ref={viewRef} role="dialog" aria-modal="true" aria-label={work.title}>
+          <article className="view__body">
+            <header className="view__head">
+              <h2>{work.title}</h2>
+              <p className="view__tag">{work.tag}</p>
+              <p>{work.line}</p>
+              {(work.video || work.link) && (
+                <p className="view__links">
+                  {work.video && (
+                    <a href={work.video} target="_blank" rel="noreferrer">
+                      Video ↗
+                    </a>
+                  )}
+                  {work.link && (
+                    <a href={work.link} target="_blank" rel="noreferrer">
+                      Website ↗
+                    </a>
+                  )}
+                </p>
+              )}
+            </header>
+            {work.slides.map((src, i) => (
+              <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            ))}
+          </article>
           <button className="view__btn view__close" onClick={() => setOpen(null)} aria-label="閉じる">
             ×
           </button>
-          <button className="view__btn view__prev" onClick={(e) => (e.stopPropagation(), go(-1))} aria-label="前へ">
+          <button className="view__btn view__prev" onClick={() => go(-1)} aria-label="前の作品">
             ←
           </button>
-          <button className="view__btn view__next" onClick={(e) => (e.stopPropagation(), go(1))} aria-label="次へ">
+          <button className="view__btn view__next" onClick={() => go(1)} aria-label="次の作品">
             →
           </button>
         </div>

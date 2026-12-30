@@ -105,13 +105,14 @@ a {
   overflow: hidden;
   background: #f2f2f2;
 }
-.thumb {
+.work__img img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.work:hover .thumb {
+.work:hover .work__img img {
   transform: scale(1.03);
 }
 .work:focus-visible {
@@ -129,8 +130,7 @@ a {
   font-weight: 500;
   white-space: nowrap;
 }
-.work__cap span,
-.view figcaption span {
+.work__cap span {
   color: var(--mute);
   font-size: 13px;
 }
@@ -139,7 +139,8 @@ a {
 .foot {
   display: flex;
   justify-content: center;
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 12px 40px;
   padding: 48px 20px 64px;
   border-top: 1px solid #eee;
   font-size: 13px;
@@ -151,37 +152,59 @@ a {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: grid;
-  place-items: center;
-  padding: 64px 72px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   animation: fade 0.25s ease-out;
 }
-.view figure {
-  margin: 0;
-  width: min(1000px, 100%);
+.view__body {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 72px 72px 120px;
 }
-.view .thumb {
-  aspect-ratio: 4 / 3;
+.view__body img {
+  display: block;
+  width: 100%;
   height: auto;
-  max-height: 76vh;
+  aspect-ratio: 16 / 9;
+  background: #f2f2f2;
 }
-.view figcaption {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  margin-top: 16px;
+.view__head {
+  margin-bottom: 8px;
   font-size: 14px;
+  line-height: 1.7;
 }
-.view figcaption strong {
+.view__head h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
   font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.view__head p {
+  margin: 4px 0 0;
+}
+.view__tag {
+  color: var(--mute);
+  font-size: 13px;
+}
+.view__links {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px !important;
+}
+.view__links a {
+  border-bottom: 1px solid var(--ink);
 }
 .view__btn {
-  position: absolute;
+  position: fixed;
+  z-index: 21;
   width: 44px;
   height: 44px;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
   font: 300 22px/1 inherit;
   cursor: pointer;
@@ -209,8 +232,8 @@ a {
 }
 
 @media (max-width: 600px) {
-  .view {
-    padding: 64px 16px;
+  .view__body {
+    padding: 64px 16px 96px;
   }
   .view__prev,
   .view__next {
