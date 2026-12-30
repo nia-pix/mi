@@ -10,7 +10,7 @@ const list = [
     tag: 'Data Visualization / Installation',
     line: '都市のノイズを糧に育つ、寄生の生態系。',
     video: 'https://youtu.be/D2SSK-uOlWE',
-    n: 5,
+    n: 6,
   },
   {
     id: 'renature',
@@ -25,7 +25,7 @@ const list = [
     tag: 'Logo Design / Logo Motion',
     line: '儚さの中に宿る生命、失われゆく美しさ。',
     link: 'https://bunka-fashion-college-show.com/',
-    n: 3,
+    n: 6,
   },
   {
     id: 'fragment-of-time',
@@ -33,21 +33,21 @@ const list = [
     tag: 'VR / MR',
     line: '動き続けるエスカレーターで、断片を見続ける。',
     video: 'https://youtu.be/SBFcWNs7lHM',
-    n: 3,
+    n: 5,
   },
   {
     id: 'the-bird-between',
     title: 'The Bird Between',
     tag: 'Installation',
     line: '近づくと逃げてしまう鳥の、一瞬を追体験する。',
-    n: 2,
+    n: 3,
   },
   {
     id: 'others',
     title: 'Others',
     tag: 'Installation / Drawing / 3D / GLSL',
     line: 'そのほかの制作。',
-    n: 4,
+    n: 5,
   },
 ]
 
