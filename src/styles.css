@@ -164,7 +164,8 @@ a {
   margin: 0 auto;
   padding: 72px 72px 120px;
 }
-.view__body img {
+.view__body img,
+.view__body video {
   display: block;
   width: auto;
   max-width: 100%;
@@ -185,6 +186,15 @@ a {
 }
 .view__head p {
   margin: 4px 0 0;
+}
+.view__ja,
+.view__en {
+  max-width: 640px;
+  margin-top: 16px !important;
+}
+.view__en {
+  color: #555;
+  margin-top: 8px !important;
 }
 .view__tag {
   color: var(--mute);

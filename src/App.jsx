@@ -64,7 +64,8 @@ export default function App() {
             <header className="view__head">
               <h2>{work.title}</h2>
               <p className="view__tag">{work.tag}</p>
-              <p>{work.line}</p>
+              <p className="view__ja">{work.ja}</p>
+              <p className="view__en" lang="en">{work.en}</p>
               {(work.video || work.link) && (
                 <p className="view__links">
                   {work.video && (
@@ -80,9 +81,13 @@ export default function App() {
                 </p>
               )}
             </header>
-            {work.slides.map((src, i) => (
-              <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
-            ))}
+            {work.media.map((src, i) =>
+              src.endsWith('.mp4') ? (
+                <video key={src} src={src} autoPlay muted loop playsInline preload="metadata" />
+              ) : (
+                <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+              ),
+            )}
           </article>
           <button className="view__btn view__close" onClick={() => setOpen(null)} aria-label="閉じる">
             ×
