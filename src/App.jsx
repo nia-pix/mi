@@ -66,7 +66,7 @@ export default function App() {
               <p className="view__tag">{work.tag}</p>
               <p className="view__ja">{work.ja}</p>
               <p className="view__en" lang="en">{work.en}</p>
-              {(work.video || work.link) && (
+              {(work.video || work.link || work.reels) && (
                 <p className="view__links">
                   {work.video && (
                     <a href={work.video} target="_blank" rel="noreferrer">
@@ -78,6 +78,11 @@ export default function App() {
                       Website ↗
                     </a>
                   )}
+                  {work.reels?.map((url, i) => (
+                    <a key={url} href={url} target="_blank" rel="noreferrer">
+                      Instagram{work.reels.length > 1 ? ` ${i + 1}` : ''} ↗
+                    </a>
+                  ))}
                 </p>
               )}
             </header>

@@ -2,6 +2,7 @@
 //  cover : 一覧に出る画像（4:3）
 //  media : 開いたときに上から並ぶもの。.webp / .jpg / .png は画像、.mp4 は動画（自動再生・ループ・無音）
 //  ja / en : 作品の説明
+//  video / link / reels : 外部リンク（YouTube / Webサイト / Instagramリール）
 const base = import.meta.env.BASE_URL + 'works/'
 const seq = (id, n) => Array.from({ length: n }, (_, i) => `${id}-${i + 1}.webp`)
 
@@ -48,6 +49,15 @@ const list = [
     ja: '代官山 saloon で展示したインスタレーション。Kinectが鑑賞者との距離を読み取り、近づくと羽音とともに鳥が遠ざかる。現実で感じた「逃げられてしまう一瞬」を、デジタルの中で静かに追体験する。',
     en: 'An installation shown at saloon in Daikanyama. A Kinect sensor reads how close you are, and as you approach, the bird drifts away with the sound of wings: a quiet way to relive the moment something escapes you.',
     media: seq('the-bird-between', 3),
+  },
+  {
+    id: 'touchdesigner',
+    title: 'Hand Tracking Visuals',
+    tag: 'TouchDesigner / Real-time',
+    ja: 'TouchDesignerで制作した、手の動きに反応するリアルタイムビジュアル。カメラで手の位置を読み取り、指先から伸びる線や粒子を映像の中に重ねる。',
+    en: 'Real-time visuals made in TouchDesigner that respond to hand movement. A camera tracks the hands, and lines and particles stretch from the fingertips into the image.',
+    reels: ['https://www.instagram.com/reel/DhT1PWKzhIi/', 'https://www.instagram.com/reel/DhRnOsXxqWf/'],
+    media: ['touchdesigner-1.mp4', 'touchdesigner-2.mp4', 'touchdesigner-3.mp4'],
   },
   {
     id: 'others',
