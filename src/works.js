@@ -57,7 +57,7 @@ const list = [
     ja: 'アイドルグループ「eyed」のコンテンツ制作。TouchDesignerでメンバーの手の動きを読み取り、指先から伸びる線や粒子がリアルタイムに重なる映像を作った。',
     en: 'Content production for the idol group eyed. Using TouchDesigner, the members\' hand movements are tracked in real time, and lines and particles stretch from their fingertips into the image.',
     reels: ['https://www.instagram.com/reel/DhT1PWKzhIi/', 'https://www.instagram.com/reel/DhRnOsXxqWf/'],
-    media: ['touchdesigner-1.mp4', 'touchdesigner-2.mp4', 'touchdesigner-3.mp4'],
+    media: ['touchdesigner-1.mp4', 'touchdesigner-2.mp4'],
   },
   {
     id: 'others',
