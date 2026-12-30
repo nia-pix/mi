@@ -1,19 +1,18 @@
 /*
-  VOICE   静か。文字はほぼゼロ、ビジュアルだけで語る
-  IDEA    2000年代の光沢テクノロジー × 昼の自然（フルティガーエアロ）
-  PICTURE 青空と芝生の丘に浮かぶ、白いケース
-  COLOUR  空の青 / 芝生の緑 / アクア。紫なし、昼だけ
-  LAYOUT  ケース → 横に流れるガラスのウィンドウ → 水面のボタン
+  VOICE   静か。白と黒だけ、文字は最小限
+  IDEA    展示室の白い壁に作品を並べる
+  PICTURE 作品そのもの
+  COLOUR  白 #fff / 黒 #111 / グレー #888
+  LAYOUT  小さな見出し → 作品のグリッド → 連絡先
 */
 :root {
-  --aqua: #19b6ee;
-  --aqua-deep: #0a86c8;
-  --ink: #0d4a6e;
-  font-family: 'Segoe UI', 'Frutiger', 'Myriad Pro', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
-    system-ui, sans-serif;
+  --bg: #fff;
+  --ink: #111;
+  --mute: #888;
+  font-family: 'Helvetica Neue', Helvetica, Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   color: var(--ink);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
 }
 
 * {
@@ -27,19 +26,12 @@ html {
 
 body {
   margin: 0;
-  background: #eaf8ff;
   overflow-x: clip;
 }
 
-/* 薄いノイズでCGのつるつる感をやわらげる */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .sr-only {
@@ -51,307 +43,187 @@ body::after {
   white-space: nowrap;
 }
 
-/* ───────── aqua button ───────── */
-.aqua-btn {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 999px;
-  text-decoration: none;
-  color: #fff;
-  cursor: pointer;
-  background: linear-gradient(180deg, #8ae0ff 0%, #22b0f0 48%, #0790db 52%, #35c7ff 100%);
-  border: 1px solid rgba(0, 90, 150, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -6px 12px rgba(120, 240, 255, 0.6),
-    0 6px 18px rgba(10, 120, 200, 0.3);
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.aqua-btn::before {
-  content: '';
-  position: absolute;
-  inset: 2px 12% 52% 12%;
-  border-radius: 999px 999px 40% 40%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
-}
-.aqua-btn svg {
-  position: relative;
-  filter: drop-shadow(0 1px 1px rgba(0, 70, 120, 0.5));
-}
-.aqua-btn:hover {
-  transform: translateY(-2px);
-}
-.aqua-btn:active {
-  transform: translateY(1px) scale(0.97);
-}
-.aqua-btn:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-.aqua-btn--round {
-  width: 52px;
-  height: 52px;
-  padding: 0;
-}
-
-/* ───────── hero ───────── */
-.hero {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-  overflow: hidden;
-  isolation: isolate;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 14vh;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(43, 150, 12, 0), #2b960c);
-}
-.hero__next {
-  position: absolute;
-  left: 50%;
-  bottom: 4vh;
-  z-index: 3;
-  translate: -50% 0;
-  animation: nudge 2.6s ease-in-out infinite;
-}
-
-.sky {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(180deg, #0f7fe4 0%, #3ea6f6 32%, #9ad8ff 58%, #e4f7ff 70%, #f6fdff 76%);
-}
-.sky__sun {
-  position: absolute;
-  top: -14vmin;
-  right: -8vmin;
-  width: 64vmin;
-  height: 64vmin;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 8%, rgba(255, 255, 245, 0.85) 13%, rgba(255, 255, 255, 0.22) 34%, transparent 62%);
-}
-.sky__sun::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, transparent 49.7%, rgba(255, 255, 255, 0.6) 50%, transparent 50.3%),
-    linear-gradient(0deg, transparent 49.7%, rgba(255, 255, 255, 0.45) 50%, transparent 50.3%);
-  mask: radial-gradient(circle, #000 0 18%, transparent 55%);
-  transform: rotate(18deg);
-}
-/* やわらかい雲：ぼかした光の塊を重ねる */
-.sky__cloud {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(18px);
-  background:
-    radial-gradient(40% 55% at 30% 60%, #fff 0 60%, transparent 62%),
-    radial-gradient(35% 60% at 55% 45%, #fff 0 60%, transparent 62%),
-    radial-gradient(30% 50% at 75% 62%, #f3fbff 0 60%, transparent 62%);
-  opacity: 0.9;
-  animation: drift 80s ease-in-out infinite alternate;
-}
-.sky__cloud--a {
-  left: -8vw;
-  top: 44vh;
-  width: 46vw;
-  height: 16vh;
-}
-.sky__cloud--b {
-  right: -6vw;
-  top: 40vh;
-  width: 40vw;
-  height: 14vh;
-  animation-duration: 95s;
-}
-.sky__cloud--c {
-  left: 30vw;
-  top: 10vh;
-  width: 26vw;
-  height: 8vh;
-  opacity: 0.5;
-  animation-duration: 120s;
-}
-.sky__land {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.case3d {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-/* ───────── works: 横に流れるガラスのウィンドウ ───────── */
-.works {
-  position: relative;
-  padding: 72px 0 64px;
-  background: linear-gradient(180deg, #2b960c 0%, #6fd23a 8%, #c9f39a 22%, #eaf8ff 46%, #d5f2ff 100%);
-}
-.works__track {
-  --card: min(560px, 80vw);
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 24px calc((100vw - var(--card)) / 2) 36px;
-  scrollbar-width: none;
-  outline: none;
-}
-.works__track::-webkit-scrollbar {
-  display: none;
-}
-.window {
-  flex: none;
-  width: var(--card);
-  scroll-snap-align: center;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 18px 50px rgba(10, 90, 150, 0.2);
-}
-.window__bar {
+/* ───────── header ───────── */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 19px 19px 0 0;
-  background: linear-gradient(180deg, rgba(200, 244, 255, 0.95) 0%, rgba(130, 214, 246, 0.85) 50%, rgba(90, 196, 238, 0.8) 52%, rgba(160, 228, 252, 0.9) 100%);
-  border-bottom: 1px solid rgba(0, 110, 170, 0.2);
+  justify-content: space-between;
+  padding: 22px clamp(20px, 4vw, 56px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-.orbs {
-  display: flex;
-  gap: 6px;
-}
-.orbs i {
-  width: 12px;
-  height: 12px;
+.mark {
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #7fdcff 40%, #0a8fd6 100%);
-  box-shadow: 0 1px 2px rgba(0, 60, 100, 0.35);
+  background: var(--ink);
 }
-.orbs i:nth-child(2) {
-  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #b8f37a 40%, #3fae13 100%);
+.top nav {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
 }
-.orbs i:nth-child(3) {
-  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #e8f6fc 45%, #9fbccc 100%);
+.top nav a,
+.foot a {
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
 }
-.window__view {
-  position: relative;
-  margin: 10px 10px 0;
-  border-radius: 12px;
+.top nav a:hover,
+.foot a:hover {
+  border-color: var(--ink);
+}
+
+/* ───────── grid ───────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 80px) clamp(20px, 4vw, 56px) 120px;
+}
+.work {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.work__img {
+  display: block;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  aspect-ratio: 400 / 260;
-  box-shadow: inset 0 0 0 1px rgba(0, 70, 110, 0.12);
-}
-.window__view::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 34%);
-  pointer-events: none;
+  background: #f2f2f2;
 }
 .thumb {
   display: block;
   width: 100%;
   height: 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.window__cap {
+.work:hover .thumb {
+  transform: scale(1.03);
+}
+.work:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+.work__cap {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding: 12px 16px 14px;
+  gap: 14px;
+  margin-top: 14px;
   font-size: 14px;
 }
-.window__cap strong {
-  font-weight: 600;
+.work__cap strong {
+  font-weight: 500;
   white-space: nowrap;
 }
-.window__cap span {
-  opacity: 0.6;
+.work__cap span,
+.view figcaption span {
+  color: var(--mute);
   font-size: 13px;
 }
-.works__nav {
+
+/* ───────── footer ───────── */
+.foot {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 32px;
+  padding: 48px 20px 64px;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+  letter-spacing: 0.04em;
 }
 
-/* ───────── footer: 水面 ───────── */
-.pool {
-  position: relative;
-  overflow: hidden;
-  padding: 56px 20px 64px;
-  background: linear-gradient(180deg, #d5f2ff 0%, #8fe3fb 30%, #2fb6ec 100%);
+/* ───────── viewer ───────── */
+.view {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 64px 72px;
+  background: var(--bg);
+  animation: fade 0.25s ease-out;
 }
-.pool__caustics {
+.view figure {
+  margin: 0;
+  width: min(1000px, 100%);
+}
+.view .thumb {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  max-height: 76vh;
+}
+.view figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.view figcaption strong {
+  font-weight: 500;
+}
+.view__btn {
   position: absolute;
-  inset: -50%;
-  background:
-    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.14) 0 5px, transparent 5px 38px),
-    repeating-radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.1) 0 4px, transparent 4px 32px);
-  animation: caustics 20s linear infinite;
-  pointer-events: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 300 22px/1 inherit;
+  cursor: pointer;
 }
-.pool__links {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
+.view__close {
+  top: 14px;
+  right: 14px;
+  font-size: 30px;
+}
+.view__prev {
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.view__next {
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
 }
 
-/* ───────── keyframes ───────── */
-@keyframes drift {
-  to {
-    transform: translateX(5vw);
-  }
-}
-@keyframes nudge {
-  50% {
-    transform: translateY(6px);
-  }
-}
-@keyframes caustics {
-  to {
-    transform: translate(10%, 6%) rotate(8deg);
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
 
 @media (max-width: 600px) {
-  .sky__cloud--a {
-    width: 70vw;
+  .view {
+    padding: 64px 16px;
   }
-  .sky__cloud--b {
-    width: 60vw;
+  .view__prev,
+  .view__next {
+    top: auto;
+    bottom: 16px;
+    translate: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+  * {
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .bubble-layer {
-    display: none;
   }
 }
