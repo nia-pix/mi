@@ -25,7 +25,7 @@ const list = [
     tag: 'Logo Design / Logo Motion',
     line: '儚さの中に宿る生命、失われゆく美しさ。',
     link: 'https://bunka-fashion-college-show.com/',
-    n: 6,
+    n: 4,
   },
   {
     id: 'fragment-of-time',
