@@ -29,7 +29,9 @@ export default function App() {
   return (
     <>
       <header className="top">
-        <span className="mark" aria-hidden="true" />
+        <a href="#works" className="mark" aria-label="Top">
+          <img src={import.meta.env.BASE_URL + 'mark.png'} alt="" />
+        </a>
         <nav>
           <a href="#works">Works</a>
           <a href="#contact">Contact</a>
