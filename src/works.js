@@ -28,13 +28,6 @@ const list = [
     n: 3,
   },
   {
-    id: 'plan-a',
-    title: 'Plan A',
-    tag: 'Online Vintage Store / Photo / Edit',
-    line: '服が持つストーリーと、現代のストリートを融合。',
-    n: 3,
-  },
-  {
     id: 'fragment-of-time',
     title: 'Fragment of Time',
     tag: 'VR / MR',
@@ -50,25 +43,11 @@ const list = [
     n: 2,
   },
   {
-    id: 'katachi',
-    title: '形への魅了',
-    tag: 'ZINE',
-    line: '街に潜む「構造の断片」を編み直した一冊。',
-    n: 3,
-  },
-  {
-    id: '90th-anniversary',
-    title: '90th Anniversary',
-    tag: 'Logo Design / Editorial',
-    line: '明治大学カメラクラブ創立90周年記念。',
-    n: 2,
-  },
-  {
     id: 'others',
     title: 'Others',
-    tag: 'Installation / Drawing / 3D / GLSL / Fashion',
+    tag: 'Installation / Drawing / 3D / GLSL',
     line: 'そのほかの制作。',
-    n: 5,
+    n: 4,
   },
 ]
 
